@@ -339,8 +339,9 @@ function applyTheme() {
   const actionLabel = dark ? "Switch to light mode" : "Switch to dark mode";
   toggle.setAttribute("aria-label", actionLabel);
   toggle.title = actionLabel;
-  toggle.firstElementChild.textContent = dark ? "☀" : "☾";
-  drawTrend();
+  toggle.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
+  toggle.querySelector(".theme-label").textContent = dark ? "Light mode" : "Dark mode";
+  requestAnimationFrame(drawTrend);
 }
 
 function toggleTheme() {
@@ -371,12 +372,14 @@ function renderStreaks(history) {
     previous = day;
   }
   const current = previous >= todayDay - 1 ? run : 0;
-  byId("current-streak").textContent = dayCount(current);
-  byId("longest-streak").textContent = dayCount(longest);
+  setStreakCount("current-streak", current);
+  setStreakCount("longest-streak", longest);
 }
 
-function dayCount(total) {
-  return total + (total === 1 ? " day" : " days");
+function setStreakCount(id, total) {
+  const metric = byId(id);
+  metric.querySelector("strong").textContent = total;
+  metric.querySelector("span").textContent = total === 1 ? "day" : "days";
 }
 
 function changeStatisticsMonth(offset) {
@@ -557,9 +560,12 @@ byId("previous").addEventListener("click", () => changeMonth(-1));
 byId("next").addEventListener("click", () => changeMonth(1));
 window.addEventListener("hashchange", navigate);
 byId("theme-toggle").addEventListener("click", toggleTheme);
-deviceTheme.addEventListener("change", () => {
+function followDeviceTheme() {
   if (!themePreference) applyTheme();
-});
+}
+if (deviceTheme.addEventListener) deviceTheme.addEventListener("change", followDeviceTheme);
+else deviceTheme.addListener?.(followDeviceTheme);
+applyTheme();
 for (const radio of document.querySelectorAll('input[name="statistics-period"]')) {
   radio.addEventListener("change", () => {
     monthOnly = radio.value === "monthly";
@@ -573,8 +579,11 @@ for (const mood of [...moods].reverse()) {
   label.append(emoji(mood), element("span", "", mood.label));
   byId("trend-moods").append(label);
 }
-new ResizeObserver(drawTrend).observe(byId("trend-canvas"));
-applyTheme();
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(drawTrend).observe(byId("trend-canvas"));
+} else {
+  window.addEventListener("resize", drawTrend);
+}
 
 document.querySelector(".skip-link").addEventListener("click", (event) => {
   event.preventDefault();

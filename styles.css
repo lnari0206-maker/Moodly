@@ -28,6 +28,11 @@
   --total: #eee2fb;
   --track: #f1edf4;
   --chart-grid: #b6a8c2;
+  --brand-surface: #ebdfff;
+  --streak-current: #f1e8fa;
+  --streak-longest: #f9efdf;
+  --streak-current-icon: #e7d4f5;
+  --streak-longest-icon: #f3dfb8;
   font: 100%/1.5 system-ui, sans-serif;
   color: var(--ink);
   background: var(--canvas);
@@ -62,6 +67,11 @@
   --total: #3d2d4c;
   --track: #453651;
   --chart-grid: #8b769c;
+  --brand-surface: #47365b;
+  --streak-current: #382c48;
+  --streak-longest: #3c3041;
+  --streak-current-icon: #503961;
+  --streak-longest-icon: #57413f;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -89,13 +99,14 @@ a { color: var(--purple); }
 }
 .brand-mark {
   display: grid; place-items: center; width: 2.15rem; height: 2.15rem;
-  font-size: 1.55rem; line-height: 1; border-radius: .75rem; background: #ebdfff; color: var(--purple);
+  font-size: 1.55rem; line-height: 1; border-radius: .75rem; background: var(--brand-surface); color: var(--purple);
 }
 nav { display: flex; flex-wrap: wrap; gap: .25rem; }
 .theme-toggle.secondary {
-  display: grid; place-items: center; flex: none;
-  margin-inline-start: auto; width: 2.75rem; padding: 0; font-size: 1.4rem; line-height: 1;
+  display: inline-flex; align-items: center; gap: .4rem; flex: none;
+  margin-inline-start: auto; padding-inline: .75rem;
 }
+.theme-icon { font-size: 1.25rem; line-height: 1; }
 nav a {
   text-decoration: none; color: var(--muted); font-weight: 650;
   display: inline-flex; align-items: center; min-height: 2.75rem;
@@ -249,9 +260,33 @@ footer { text-align: center; font-size: .875rem; padding: 1.25rem 1rem 1.65rem; 
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem;
   margin: 0;
 }
-.streak-grid > div { background: var(--soft); padding: .75rem; border-radius: .75rem; }
-.streak-grid dt { color: var(--muted); font-size: .875rem; }
-.streak-grid dd { margin: .15rem 0 0; font-weight: 750; font-size: 1.2rem; }
+.streak-card h2 { margin-bottom: .25rem; }
+.streak-card > p { margin-bottom: .85rem; }
+.streak-metric {
+  min-width: 0; padding: .65rem .8rem .75rem; border-radius: .9rem;
+  border: 1px solid var(--border);
+}
+.streak-current { background: var(--streak-current); }
+.streak-longest { background: var(--streak-longest); }
+.streak-metric dt {
+  display: flex; align-items: center; gap: .5rem;
+  color: var(--muted); font-size: .875rem; line-height: 1.2; font-weight: 650;
+}
+.streak-icon {
+  display: grid; place-items: center; flex: 0 0 1.85rem; min-height: 1.85rem;
+  border-radius: .55rem; font-size: 1rem;
+}
+.streak-current .streak-icon { background: var(--streak-current-icon); }
+.streak-longest .streak-icon { background: var(--streak-longest-icon); }
+.streak-metric dd { margin: .25rem 0 0; color: var(--muted); font-size: .875rem; }
+.streak-metric strong {
+  color: var(--ink); font: 650 clamp(1.65rem, 4vw, 2.25rem)/1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 25rem) {
+  .streak-metric { padding-inline: .55rem; }
+  .streak-metric dt { gap: .35rem; }
+}
 .period-picker { display: flex; flex-wrap: wrap; gap: .5rem; }
 .period-picker label {
   display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem;
@@ -288,3 +323,5 @@ footer { text-align: center; font-size: .875rem; padding: 1.25rem 1rem 1.65rem; 
   .trend-moods li { gap: .2rem; }
   .trend-moods .emoji { font-size: 1rem; }
 }
+
+

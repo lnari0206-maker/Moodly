@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A simple, private journal for checking in with your mood.">
   <title>Moodly — Your Daily Mood Tracker</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?asset=088f0e4bfe">
+  <script src="script.js?asset=815fad3e32" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -14,7 +14,8 @@
     <div class="header-inner">
       <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span>Moodly</a>
       <button class="theme-toggle secondary" id="theme-toggle" type="button" aria-label="Switch to dark mode">
-        <span aria-hidden="true">☾</span>
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark mode</span>
       </button>
       <nav aria-label="Main navigation">
         <a href="#home" aria-current="page">Home</a>
@@ -45,8 +46,14 @@
         <h2 id="streak-title">Mood streaks</h2>
         <p class="empty">Every check-in counts, at your own pace.</p>
         <dl class="streak-grid">
-          <div><dt>Current streak</dt><dd id="current-streak">0 days</dd></div>
-          <div><dt>Longest streak</dt><dd id="longest-streak">0 days</dd></div>
+          <div class="streak-metric streak-current">
+            <dt><span class="streak-icon" aria-hidden="true">🔥</span>Current streak</dt>
+            <dd id="current-streak"><strong>0</strong> <span>days</span></dd>
+          </div>
+          <div class="streak-metric streak-longest">
+            <dt><span class="streak-icon" aria-hidden="true">🏆</span>Longest streak</dt>
+            <dd id="longest-streak"><strong>0</strong> <span>days</span></dd>
+          </div>
         </dl>
       </section>
     </section>
