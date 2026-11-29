@@ -9,9 +9,13 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span>Moodly</a>
+      <button class="theme-toggle secondary" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span aria-hidden="true">☾</span>
+      </button>
       <nav aria-label="Main navigation">
         <a href="#home" aria-current="page">Home</a>
         <a href="#calendar">Calendar</a>
@@ -20,13 +24,14 @@
     </div>
   </header>
 
-  <main>
-    <p id="storage-error" class="error" role="alert" hidden></p>
+  <main id="main-content" tabindex="-1">
+    <p id="storage-error" class="error" role="alert"></p>
+    <p id="announcement" class="feedback" role="status"></p>
     <section id="home" aria-labelledby="home-title">
       <div class="hero">
         <div class="hero-copy">
           <time id="today"></time>
-          <h1 id="home-title">Your daily<br>mood check-in</h1>
+          <h1 id="home-title" tabindex="-1">Your daily<br>mood check-in</h1>
           <p>Take a moment to notice how you feel.</p>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -36,11 +41,19 @@
         </div>
       </div>
       <div class="card entry-card" id="home-entry"></div>
+      <section class="card streak-card" aria-labelledby="streak-title">
+        <h2 id="streak-title">Mood streaks</h2>
+        <p class="empty">Every check-in counts, at your own pace.</p>
+        <dl class="streak-grid">
+          <div><dt>Current streak</dt><dd id="current-streak">0 days</dd></div>
+          <div><dt>Longest streak</dt><dd id="longest-streak">0 days</dd></div>
+        </dl>
+      </section>
     </section>
 
     <section id="calendar" aria-labelledby="calendar-title" hidden>
       <div class="section-heading">
-        <h1 id="calendar-title">Mood calendar</h1>
+        <h1 id="calendar-title" tabindex="-1">Mood calendar</h1>
         <p>Select a date to revisit how you felt.</p>
       </div>
       <div class="card calendar-card">
@@ -49,24 +62,54 @@
           <h2 id="month" aria-live="polite"></h2>
           <button class="secondary" id="next" type="button">Next</button>
         </div>
-        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="calendar-grid" id="calendar-grid" role="group" aria-labelledby="month"></div>
+        <p class="calendar-key">Underlined: today · Outlined: selected · Emoji: recorded</p>
       </div>
       <div class="card entry-card" id="calendar-entry"></div>
     </section>
 
     <section id="statistics" aria-labelledby="statistics-title" hidden>
       <div class="section-heading">
-        <h1 id="statistics-title">Mood statistics</h1>
-        <p>All recorded days</p>
+        <h1 id="statistics-title" tabindex="-1">Mood statistics</h1>
+        <fieldset class="period-picker">
+          <legend>Time period</legend>
+          <label><input type="radio" name="statistics-period" value="all" checked> All Time</label>
+          <label><input type="radio" name="statistics-period" value="monthly"> Monthly</label>
+        </fieldset>
+        <div class="month-heading statistics-month" id="statistics-month" hidden>
+          <button class="secondary" id="stats-previous" type="button" aria-label="Previous statistics month">Previous</button>
+          <h2 id="stats-month-title" aria-live="polite"></h2>
+          <button class="secondary" id="stats-next" type="button" aria-label="Next statistics month">Next</button>
+        </div>
       </div>
       <div class="stat-total"><strong id="day-total">0</strong><span id="day-label">days logged</span></div>
       <div class="card">
         <h2>Mood breakdown</h2>
-        <div id="mood-stats"></div>
-        <p id="stats-empty" class="empty" hidden>Your mood counts will appear after your first <a href="#home">check-in</a>.</p>
+        <ul id="mood-stats" class="mood-stats" role="list"></ul>
+        <p id="stats-empty" class="empty" hidden></p>
       </div>
+      <section class="card trend-card" aria-labelledby="trend-title">
+        <h2 id="trend-title">Mood trends</h2>
+        <p id="trend-description" class="empty"></p>
+        <figure id="trend-figure" hidden>
+          <div class="trend-chart">
+            <ul class="trend-moods" aria-hidden="true" id="trend-moods"></ul>
+            <div class="trend-plot">
+              <canvas id="trend-canvas" aria-hidden="true"></canvas>
+              <div class="trend-dates" id="trend-dates" aria-hidden="true"></div>
+            </div>
+          </div>
+          <details class="trend-details">
+            <summary>View chart data</summary>
+            <table>
+              <caption class="visually-hidden" id="trend-caption">Recorded moods</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Mood</th></tr></thead>
+              <tbody id="trend-data"></tbody>
+            </table>
+          </details>
+        </figure>
+      </section>
     </section>
-    <p id="announcement" class="visually-hidden" role="status"></p>
   </main>
 
   <footer>Entries are stored in this browser.</footer>
@@ -76,16 +119,16 @@
       <h2 class="form-heading"></h2>
       <p class="form-date" hidden></p>
       <fieldset>
-        <legend class="visually-hidden">Choose a mood</legend>
+        <legend>Choose a mood</legend>
         <div class="mood-options"></div>
       </fieldset>
       <div class="note-label">
-        <label>Note <span>(optional)</span>
+        <label>Note <span>(optional, 200 characters max)</span>
           <textarea rows="3" maxlength="200" placeholder="What was on your mind today?"></textarea>
         </label>
         <span class="counter" aria-hidden="true">0 / 200</span>
       </div>
-      <p class="error form-error" role="alert" hidden></p>
+      <p class="error form-error" role="alert"></p>
       <div class="actions">
         <button type="submit" class="primary">Save check-in</button>
         <button type="button" class="secondary cancel" hidden>Cancel</button>
