@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, private journal for checking in with your mood.">
+  <title>Moodly — Your Daily Mood Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span>Moodly</a>
+      <nav aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#statistics">Statistics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p id="storage-error" class="error" role="alert" hidden></p>
+    <section id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <time id="today"></time>
+          <h1 id="home-title">Your daily<br>mood check-in</h1>
+          <p>Take a moment to notice how you feel.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+          <div class="bloom"><i></i><i></i><i></i><i></i><span class="face"><b></b></span></div>
+          <span class="spark spark-three">✦</span>
+        </div>
+      </div>
+      <div class="card entry-card" id="home-entry"></div>
+    </section>
+
+    <section id="calendar" aria-labelledby="calendar-title" hidden>
+      <div class="section-heading">
+        <h1 id="calendar-title">Mood calendar</h1>
+        <p>Select a date to revisit how you felt.</p>
+      </div>
+      <div class="card calendar-card">
+        <div class="month-heading">
+          <button class="secondary" id="previous" type="button">Previous</button>
+          <h2 id="month" aria-live="polite"></h2>
+          <button class="secondary" id="next" type="button">Next</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+      <div class="card entry-card" id="calendar-entry"></div>
+    </section>
+
+    <section id="statistics" aria-labelledby="statistics-title" hidden>
+      <div class="section-heading">
+        <h1 id="statistics-title">Mood statistics</h1>
+        <p>All recorded days</p>
+      </div>
+      <div class="stat-total"><strong id="day-total">0</strong><span id="day-label">days logged</span></div>
+      <div class="card">
+        <h2>Mood breakdown</h2>
+        <div id="mood-stats"></div>
+        <p id="stats-empty" class="empty" hidden>Your mood counts will appear after your first <a href="#home">check-in</a>.</p>
+      </div>
+    </section>
+    <p id="announcement" class="visually-hidden" role="status"></p>
+  </main>
+
+  <footer>Entries are stored in this browser.</footer>
+
+  <template id="form-template">
+    <form novalidate>
+      <h2 class="form-heading"></h2>
+      <p class="form-date" hidden></p>
+      <fieldset>
+        <legend class="visually-hidden">Choose a mood</legend>
+        <div class="mood-options"></div>
+      </fieldset>
+      <div class="note-label">
+        <label>Note <span>(optional)</span>
+          <textarea rows="3" maxlength="200" placeholder="What was on your mind today?"></textarea>
+        </label>
+        <span class="counter" aria-hidden="true">0 / 200</span>
+      </div>
+      <p class="error form-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="primary">Save check-in</button>
+        <button type="button" class="secondary cancel" hidden>Cancel</button>
+      </div>
+    </form>
+  </template>
+</body>
+</html>
