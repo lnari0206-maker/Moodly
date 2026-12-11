@@ -1,0 +1,44 @@
+{
+  "name": "moodly",
+  "productName": "Moodly",
+  "private": true,
+  "description": "Moodly — Your Daily Mood Tracker",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "version": "1.0.0",
+  "build": {
+    "appId": "io.github.lnari0206maker.moodly",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "package.json",
+      "desktop/main.cjs",
+      "desktop/moodly.ico",
+      "index.html",
+      "styles.css",
+      "script.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "desktop/moodly.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Moodly",
+      "installerIcon": "desktop/moodly.ico",
+      "uninstallerIcon": "desktop/moodly.ico",
+      "artifactName": "Moodly-Setup.${ext}"
+    }
+  }
+}
